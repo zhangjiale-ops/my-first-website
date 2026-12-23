@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Le 的第一个 AI 辅助编程作品：从零开始，把想法变成真实可用的网站。">
+  <title>Le 的第一张网页</title>
+  <style>
+    :root {
+      --ink: #17211b;
+      --muted: #5a665e;
+      --paper: #f6f4ec;
+      --card: rgba(255, 255, 255, 0.76);
+      --line: rgba(23, 33, 27, 0.13);
+      --accent: #1d6b4d;
+      --accent-dark: #124a35;
+      --sun: #f2b84b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(242, 184, 75, 0.36), transparent 28rem),
+        radial-gradient(circle at 8% 88%, rgba(55, 159, 119, 0.22), transparent 30rem),
+        var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .shell {
+      width: min(1080px, 90vw);
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 2rem 0 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .brand-dot { color: var(--accent); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover, nav a:focus-visible { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5.5rem);
+      padding: clamp(3.5rem, 9vw, 7.5rem) 0 clamp(4rem, 8vw, 6.5rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 1.2rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--accent-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(29, 107, 77, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: clamp(3.4rem, 11vw, 8rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      max-width: 34rem;
+      margin: 1.8rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+    }
+
+    .lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2.1rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      padding: 0.65rem 1.2rem;
+      border: 1px solid var(--accent);
+      border-radius: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:hover, .button:focus-visible { transform: translateY(-2px); }
+
+    .button-primary {
+      background: var(--accent);
+      color: #fffdf7;
+      box-shadow: 0 10px 24px rgba(29, 107, 77, 0.18);
+    }
+
+    .button-primary:hover { background: var(--accent-dark); }
+
+    .button-secondary { background: rgba(255, 255, 255, 0.48); }
+    .button-secondary:hover { box-shadow: 0 8px 18px rgba(23, 33, 27, 0.08); }
+
+    .note {
+      display: grid;
+      place-content: center;
+      min-height: 360px;
+      aspect-ratio: 4 / 5;
+      padding: 2.2rem;
+      border: 1px solid rgba(23, 33, 27, 0.12);
+      border-radius: 2.2rem 2.2rem 2.2rem 0.5rem;
+      background: var(--card);
+      box-shadow: 0 28px 60px rgba(23, 33, 27, 0.12);
+      transform: rotate(2deg);
+      backdrop-filter: blur(10px);
+    }
+
+    .note-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    blockquote {
+      margin: 1rem 0 1.7rem;
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.35;
+    }
+
+    .note footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .scribble {
+      width: 3rem;
+      height: 0.25rem;
+      margin-bottom: 1.3rem;
+      border-radius: 99px;
+      background: var(--sun);
+      transform: rotate(-3deg);
+    }
+
+    section { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+
+    .section-kicker {
+      margin: 0 0 0.45rem;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      line-height: 1.2;
+    }
+
+    .section-intro { max-width: 40rem; margin: 0.9rem 0 2rem; color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 1.3rem;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .card-number {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: 1.25rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .card h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .checklist {
+      max-width: 40rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li + li { margin-top: 0.75rem; }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+
+    .checklist input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      flex: none;
+    }
+
+    .checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+    footer.page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.7rem 2rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer.page-footer a { color: var(--accent-dark); font-weight: 700; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .note { max-width: 360px; aspect-ratio: auto; transform: rotate(1.5deg); }
+      .cards { grid-template-columns: 1fr; }
+      header { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
+      .button:hover, .button:focus-visible { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#top" aria-label="回到页面顶部">LE<span class="brand-dot">.</span></a>
+      <nav aria-label="主要导航">
+        <a href="#learning">我在学什么</a>
+        <a href="#goals">我的小目标</a>
+        <a href="https://github.com/zhangjiale-ops" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">第 1 个作品 · 从今天开始</p>
+          <h1 id="hero-title">你好，<br>我是 Le。</h1>
+          <p class="lead">我正在学习用 AI 编程，<strong>把脑子里的想法，一步步变成真实可用的网站。</strong></p>
+          <div class="actions">
+            <a class="button button-primary" href="#learning">看看我在学什么</a>
+            <a class="button button-secondary" href="#goals">今天的小目标</a>
+          </div>
+        </div>
+
+        <aside class="note" aria-label="给自己的一句话">
+          <p class="note-label">笔记 · 2026</p>
+          <div class="scribble" aria-hidden="true"></div>
+          <blockquote>“先做出一个小东西，再把它变好。”</blockquote>
+          <footer>— 写给刚开始的自己</footer>
+        </aside>
+      </section>
+
+      <section id="learning" aria-labelledby="learning-title">
+        <p class="section-kicker">What I'm learning</p>
+        <h2 id="learning-title">我在学什么</h2>
+        <p class="section-intro">不先背完所有知识，而是从一个真正想做的页面开始。每一步都留下看得见的成果。</p>
+
+        <ol class="cards">
+          <li class="card">
+            <span class="card-number">01</span>
+            <h3>用 AI 写代码</h3>
+            <p>把需求讲清楚，让 AI 帮我写，再亲自打开浏览器看结果、提问题、改得更好。</p>
+          </li>
+          <li class="card">
+            <span class="card-number">02</span>
+            <h3>用 Git 保存进步</h3>
+            <p>每完成一个小改动就提交一次。GitHub 像时光机，帮我记得每一步是怎么走来的。</p>
+          </li>
+          <li class="card">
+            <span class="card-number">03</span>
+            <h3>把作品发出去</h3>
+            <p>先完成，再完善。让作品可以被看见，听见真实反馈，然后继续迭代。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="goals" aria-labelledby="goals-title">
+        <p class="section-kicker">Small steps, real progress</p>
+        <h2 id="goals-title">今天的小目标</h2>
+        <p class="section-intro">点一下复选框，把完成的事情划掉。今天只做这三件小事就够了。</p>
+
+        <ul class="checklist">
+          <li><label><input type="checkbox" checked><span>完成 GitHub 入门，学会提交和推送。</span></label></li>
+          <li><label><input type="checkbox" checked><span>把第一张网页写进自己的仓库。</span></label></li>
+          <li><label><input type="checkbox"><span>把网页发布到互联网上，发给一个朋友看。</span></label></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>© 2026 Le · 我的第一张手写网页</span>
+      <span>用 HTML、CSS 和一点 AI 做成 · <a href="https://github.com/zhangjiale-ops/my-first-website" target="_blank" rel="noreferrer">查看源代码 ↗</a></span>
+    </footer>
+  </div>
+</body>
+</html>
